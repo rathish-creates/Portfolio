@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Project Preview</title>
+ <link href="css/normalize.css" rel="stylesheet">      <link href="css/locomotive-scroll.css" rel="stylesheet">      <link href="css/styleguide.css" rel="stylesheet">      <link href="css/components.css" rel="stylesheet">      <link href="css/style-new.css" rel="stylesheet">
+
+</head>
+
+<body class="viewer-page">
+  <!-- Rathish Custom Animated Cursor -->
+<div class="rc-anim-cursor"></div>
+<div class="rc-anim-cursor-dot"></div>
+<section class="rc-dark"></section>
+
+<div class="top-bar">
+  <a href="javascript:history.back()" class="back-btn">← Back</a>
+</div>
+
+<div data-scroll-container>
+  <div class="gallery" id="gallery"></div>
+</div>
+
+<script>
+  window.addEventListener("load", () => {
+  const scroll = new LocomotiveScroll({
+    el: document.querySelector('[data-scroll-container]'),
+    smooth: true,
+    lerp: 0.02,      // lower = more smooth flow
+    multiplier: 0.9  // scroll speed
+  });
+});
+const params = new URLSearchParams(window.location.search);
+const project = params.get('project');
+const gallery = document.getElementById('gallery');
+
+for(let i=1;i<=50;i++){   // big number, it will stop automatically
+  const num = String(i).padStart(2,'0');
+  const img = document.createElement('img');
+
+  img.src = `./projects/${project}/webp/${project}-${num}.webp`;
+  img.loading = "lazy";
+
+  img.onerror = () => img.remove(); // remove if not exists
+
+  gallery.appendChild(img);
+}
+
+
+</script>
+ <script src="js/jquery-3.5.1.min.js"></script>
+        <script src="js/js.cookie.min.js"></script>
+        <script src="js/gsap.min.js"></script> 
+        <script src="js/ScrollTrigger.min.js"></script>
+        <!-- <script src="https://cdn.jsdelivr.net/npm/@barba/core"></script> -->
+        <!-- <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.9.7"></script> -->
+        <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3"></script>
+        <script src="js/lazyload.min.js"></script>
+        
+        <script src="js/locomotive-scroll.min.js"></script>        <script defer="" src="js/index-new.js"></script> 
+
+</body>
+</html>

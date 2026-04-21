@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Archive Preview</title>
+
+<link href="css/normalize.css" rel="stylesheet">
+<link href="css/locomotive-scroll.css" rel="stylesheet">
+<link href="css/styleguide.css" rel="stylesheet">
+<link href="css/components.css" rel="stylesheet">
+<link href="css/style-new.css" rel="stylesheet">
+</head>
+
+<body class="archive-viewer-pdf">
+  <div class="top-bar">
+    <a href="javascript:history.back()" class="back-btn">← Back</a>
+  </div>
+
+  <div data-scroll-container>
+    <iframe id="pdfFrame" class="archive-pdf-frame"></iframe>
+  </div>
+
+
+
+<div class="top-bar">
+  <a href="javascript:history.back()" class="back-btn">← Back</a>
+</div>
+
+<div data-scroll-container>
+  <iframe id="pdfFrame" class="archive-pdf-frame"></iframe>
+</div>
+
+<script>
+window.addEventListener("load", () => {
+  const scroll = new LocomotiveScroll({
+    el: document.querySelector('[data-scroll-container]'),
+    smooth: true,
+    lerp: 0.02,
+    multiplier: 0.9
+  });
+});
+
+const params = new URLSearchParams(window.location.search);
+const project = params.get('project');
+
+const pdfPath = `./projects/${project}/${project}.pdf`;
+document.getElementById('pdfFrame').src = pdfPath;
+
+</script>
+
+<script src="js/locomotive-scroll.min.js"></script>
+</body>
+</html>
